@@ -1,0 +1,213 @@
+<div class="container">
+  <header class="header">
+    <h1>🐾 Sistema de Gestión Veterinaria</h1>
+    <p>Gestión de Mascotas y Dueños</p>
+  </header>
+
+  <main class="main-content">
+    <!-- Tabla de mascotas registradas -->
+    <section class="table-section">
+      <h2>📋 Lista de Mascotas Registradas</h2>
+      @if (hayRegistros()) {
+        <div class="table-container">
+          <table class="mascotas-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre Mascota</th>
+                <th>Especie</th>
+                <th>Raza</th>
+                <th>Edad</th>
+                <th>Dueño</th>
+                <th>Teléfono</th>
+                <th>DNI</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for(mascota of mascotas; track mascota.id) {
+                <tr>
+                  <td>{{mascota.id}}</td>
+                  <td>{{mascota.nombre}}</td>
+                  <td>{{mascota.especie}}</td>
+                  <td>{{mascota.raza}}</td>
+                  <td>{{mascota.edad}} años</td>
+                  <td>{{mascota.nombreDueno}}</td>
+                  <td>{{mascota.telefonoDueno}}</td>
+                  <td>{{mascota.dniDueno}}</td>
+                  <td class="actions">
+                    <button class="btn btn-select" (click)="seleccionar(mascota)" title="Seleccionar para editar">
+                      ✏️ Editar
+                    </button>
+                    <button class="btn btn-delete" (click)="eliminar(mascota.id)" title="Eliminar registro">
+                      🗑️ Eliminar
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="no-records">
+          <p>📝 No hay mascotas registradas en el sistema.</p>
+          <p>¡Agrega la primera mascota usando el formulario de abajo!</p>
+        </div>
+      }
+    </section>
+
+    <!-- Formulario de registro/edición -->
+    <section class="form-section">
+      <h2>📝 Formulario de Registro de Mascota</h2>
+      <form class="mascota-form" (ngSubmit)="agregar()">
+        <div class="form-grid">
+          <!-- Información de la mascota -->
+          <div class="form-group">
+            <label for="id">ID de Mascota:</label>
+            <input 
+              type="number" 
+              id="id"
+              [(ngModel)]="mascota.id" 
+              name="id"
+              placeholder="Ingrese ID único"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="nombre">Nombre de la Mascota:</label>
+            <input 
+              type="text" 
+              id="nombre"
+              [(ngModel)]="mascota.nombre" 
+              name="nombre"
+              placeholder="Ej: Luna, Rex, Mittens"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="especie">Especie:</label>
+            <select 
+              id="especie"
+              [(ngModel)]="mascota.especie" 
+              name="especie"
+              required
+            >
+              <option value="">Seleccione especie</option>
+              <option value="Perro">🐕 Perro</option>
+              <option value="Gato">🐱 Gato</option>
+              <option value="Ave">🦜 Ave</option>
+              <option value="Conejo">🐰 Conejo</option>
+              <option value="Hamster">🐹 Hamster</option>
+              <option value="Otro">🐾 Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="raza">Raza:</label>
+            <input 
+              type="text" 
+              id="raza"
+              [(ngModel)]="mascota.raza" 
+              name="raza"
+              placeholder="Ej: Golden Retriever, Siamés"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="edad">Edad (años):</label>
+            <input 
+              type="number" 
+              id="edad"
+              [(ngModel)]="mascota.edad" 
+              name="edad"
+              placeholder="0"
+              min="0"
+              max="30"
+            />
+          </div>
+
+          <!-- Información del dueño -->
+          <div class="form-group">
+            <label for="nombreDueno">Nombre del Dueño:</label>
+            <input 
+              type="text" 
+              id="nombreDueno"
+              [(ngModel)]="mascota.nombreDueno" 
+              name="nombreDueno"
+              placeholder="Nombre completo del propietario"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="telefonoDueno">Teléfono del Dueño:</label>
+            <input 
+              type="tel" 
+              id="telefonoDueno"
+              [(ngModel)]="mascota.telefonoDueno" 
+              name="telefonoDueno"
+              placeholder="Ej: 987654321"
+              pattern="[0-9]{9}"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="dniDueno">DNI del Dueño:</label>
+            <input 
+              type="text" 
+              id="dniDueno"
+              [(ngModel)]="mascota.dniDueno" 
+              name="dniDueno"
+              placeholder="8 dígitos"
+              pattern="[0-9]{8}"
+              maxlength="8"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            ➕ Agregar Mascota
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="modificar()">
+            ✏️ Modificar
+          </button>
+          <button type="button" class="btn btn-clear" (click)="limpiarFormulario()">
+            🗑️ Limpiar Formulario
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Información del sistema -->
+    <section class="info-section">
+      <h3>ℹ️ Información del Sistema</h3>
+             <div class="stats">
+         <div class="stat-item">
+           <span class="stat-number">{{getTotalMascotas()}}</span>
+           <span class="stat-label">Mascotas Registradas</span>
+         </div>
+         <div class="stat-item">
+           <span class="stat-number">{{getPerros()}}</span>
+           <span class="stat-label">Perros</span>
+         </div>
+         <div class="stat-item">
+           <span class="stat-number">{{getGatos()}}</span>
+           <span class="stat-label">Gatos</span>
+         </div>
+         <div class="stat-item">
+           <span class="stat-number">{{getAves()}}</span>
+           <span class="stat-label">Aves</span>
+         </div>
+         <div class="stat-item">
+           <span class="stat-number">{{getOtros()}}</span>
+           <span class="stat-label">Otros</span>
+         </div>
+       </div>
+    </section>
+  </main>
+</div>
